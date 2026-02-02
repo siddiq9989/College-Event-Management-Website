@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Events | Vel Tech University</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-university"></i>
+                <span>Vel Tech</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html" class="active">Events</a></li>
+                <li><a href="register.html">Register</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn btn-outline" style="padding: 8px 20px;">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header style="padding: 100px 0 60px; background: var(--bg-alt); text-align: center;">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">Find Your Next Event</h1>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Explore a wide range of academic,
+                cultural, and technical events designed to enrich your student life.</p>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <div id="all-events-container" class="event-grid">
+                <!-- Data will be loaded here from Firebase -->
+                <p style="text-align: center; grid-column: 1/-1;">Loading all events...</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Veltech University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module">
+        import { loadAllEvents } from './js/events.js';
+        document.addEventListener('DOMContentLoaded', () => {
+            loadAllEvents('all-events-container');
+        });
+    </script>
+</body>
+
+</html>

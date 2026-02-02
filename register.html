@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration | Vel Tech University</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-university"></i>
+                <span>Vel Tech</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="register.html" class="active">Register</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="btn btn-outline" style="padding: 8px 20px;">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section style="background: var(--bg-alt); min-height: calc(100vh - 80px);">
+        <div class="container">
+            <div class="form-container">
+                <div style="text-align: center; margin-bottom: 30px;">
+                    <h2 style="font-size: 2rem;">Event Registration</h2>
+                    <p style="color: var(--text-muted);">Fill out the form below to secure your spot</p>
+                </div>
+
+                <form id="registration-form">
+                    <div class="form-group">
+                        <label for="eventName">Select Event*</label>
+                        <select id="eventName" class="form-control" required>
+                            <option value="" disabled selected>Choose an event</option>
+                            <!-- Events will be populated here -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentName">Full Name*</label>
+                        <input type="text" id="studentName" class="form-control" placeholder="Enter your full name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail">Email ID*</label>
+                        <input type="email" id="studentEmail" class="form-control"
+                            placeholder="Enter your college email" required>
+                    </div>
+
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label for="studentMobile">Mobile Number*</label>
+                            <input type="tel" id="studentMobile" class="form-control" placeholder="10-digit number"
+                                pattern="[0-9]{10}" required>
+                        </div>
+                        <div>
+                            <label for="studentDept">Department*</label>
+                            <select id="studentDept" class="form-control" required>
+                                <option value="" disabled selected>Select Dept</option>
+                                <option value="CSE">Computer Science</option>
+                                <option value="ECE">Electronics</option>
+                                <option value="ME">Mechanical</option>
+                                <option value="CE">Civil</option>
+                                <option value="IT">Information Tech</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentYear">Current Year*</label>
+                        <select id="studentYear" class="form-control" required>
+                            <option value="" disabled selected>Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Register Now</button>
+                    </div>
+                </form>
+
+                <div id="form-message" style="margin-top: 20px; text-align: center; display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2026 Veltech University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/register.js"></script>
+</body>
+
+</html>
